@@ -1,0 +1,11 @@
+const router = require('express').Router();
+const c = require('../controllers/analytics.controller');
+const { auth } = require('../middleware/auth');
+router.use(auth);
+router.get('/resumen', c.resumenFlota);
+router.get('/km-recorridos', c.kmRecorridos);
+router.get('/combustible', c.combustibleConsumido);
+router.get('/proximos-mantenimientos', c.proximosMantenimientos);
+router.get('/uso-equipo/:codigo', c.usoEquipo);
+router.get('/motor-encendido/:codigo', c.motorEncendido);
+module.exports = router;

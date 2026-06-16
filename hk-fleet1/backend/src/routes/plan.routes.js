@@ -1,0 +1,11 @@
+const router = require('express').Router();
+const c = require('../controllers/plan.controller');
+const { auth, requireRol } = require('../middleware/auth');
+router.use(auth);
+router.get('/', c.listar);
+router.get('/:id', c.obtener);
+router.post('/', requireRol('ADMIN', 'SUPERVISOR'), c.crear);
+router.put('/:id', requireRol('ADMIN', 'SUPERVISOR'), c.actualizar);
+router.post('/:id/ejecutar', requireRol('ADMIN', 'SUPERVISOR'), c.registrarEjecucion);
+router.delete('/:id', requireRol('ADMIN', 'SUPERVISOR'), c.eliminar);
+module.exports = router;
